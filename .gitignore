@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+server/data/
+*.db
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Logs
+*.log
+
+# Test artifacts
+server/test_thumb.jpg

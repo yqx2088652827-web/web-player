@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小轩影院</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body, #app { height: 100%; width: 100%; }
+
+    /* ─── Dark Theme (default) ─── */
+    [data-theme="dark"], :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #141414;
+      --bg-card: rgba(30, 30, 30, 0.75);
+      --bg-card-solid: #1e1e1e;
+      --bg-hover: rgba(255,255,255,0.08);
+      --bg-blur: rgba(20, 20, 20, 0.7);
+      --text-primary: #f0f0f0;
+      --text-secondary: #999;
+      --accent: #00a1d6;
+      --accent-hover: #00b5e5;
+      --accent-glass: rgba(0, 161, 214, 0.15);
+      --sidebar-width: 240px;
+      --sidebar-collapsed-width: 64px;
+      --header-height: 56px;
+      --border-color: rgba(255,255,255,0.08);
+      --border-glass: rgba(255,255,255,0.1);
+      --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+      --shadow-glass: 0 4px 20px rgba(0,0,0,0.3);
+      --success: #00c853;
+      --warning: #ff9100;
+      --rating: #ffd600;
+      --danger: #e53935;
+      --overlay: rgba(0,0,0,0.5);
+      --scrollbar-thumb: #333;
+      --scrollbar-track: transparent;
+    }
+
+    /* ─── Light Theme ─── */
+    [data-theme="light"] {
+      --bg-primary: #f5f5f7;
+      --bg-secondary: #e8e8ed;
+      --bg-card: rgba(255, 255, 255, 0.7);
+      --bg-card-solid: #ffffff;
+      --bg-hover: rgba(0,0,0,0.05);
+      --bg-blur: rgba(255, 255, 255, 0.7);
+      --text-primary: #1d1d1f;
+      --text-secondary: #86868b;
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+      --accent-glass: rgba(0, 122, 255, 0.12);
+      --border-color: rgba(0,0,0,0.08);
+      --border-glass: rgba(255,255,255,0.6);
+      --shadow-card: 0 8px 32px rgba(0,0,0,0.1);
+      --shadow-glass: 0 4px 20px rgba(0,0,0,0.08);
+      --success: #34c759;
+      --warning: #ff9500;
+      --rating: #ff9500;
+      --danger: #ff3b30;
+      --overlay: rgba(0,0,0,0.3);
+      --scrollbar-thumb: #c7c7cc;
+      --scrollbar-track: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                   'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+    /* Glassmorphism base */
+    .glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+    }
+    .glass-strong {
+      background: var(--bg-blur);
+      backdrop-filter: blur(40px) saturate(1.6);
+      -webkit-backdrop-filter: blur(40px) saturate(1.6);
+    }
+
+    /* ─── Mobile responsive overrides ─── */
+    @media (max-width: 768px) {
+      :root {
+        --sidebar-width: 0px;
+        --sidebar-collapsed-width: 0px;
+        --mobile-header-height: 56px;
+      }
+      body { -webkit-tap-highlight-color: transparent; }
+      input, select, button { font-size: 16px; }
+    }
+  </style>
+  <script>
+    // Prevent flash on load: apply stored theme immediately
+    (function(){
+      var t=localStorage.getItem('theme_mode')||'dark';
+      if(t==='system'){t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+      document.documentElement.setAttribute('data-theme',t);
+    })()
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
