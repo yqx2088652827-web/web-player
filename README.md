@@ -5,7 +5,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=node.js&logoColor=white)
 ![Vue 3](https://img.shields.io/badge/Vue-3-42b883?logo=vue.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003b57?logo=sqlite&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
 ## ✨ 功能特性
 
@@ -226,7 +226,7 @@ web-player/
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 yqx2088652827-web
+[Apache License 2.0](LICENSE) © 2026 yqx2088652827-web
 
 ---
 
